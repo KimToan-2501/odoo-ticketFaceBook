@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fb_ticket,access_fb_ticket,model_fb_ticket,,1,1,1,1
+access_fb_ticket_message,access_fb_ticket_message,model_fb_ticket_message,,1,1,1,1

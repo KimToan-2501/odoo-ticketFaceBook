@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_co_ha_ha_student" model="ir.ui.view">
+        <field name="name">res.partner.form.co_ha_ha.student</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//sheet//div[@class='oe_button_box']" position="inside">
+                <button name="action_view_student_profiles"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-book"> <field name="student_profile_count" widget="statinfo"/> <span>Số hồ sơ học viên</span> </button>
+            </xpath>
+
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Hồ sơ Học viên">
+                    <field name="student_profile_ids"> <list editable="bottom">
+                            <field name="consult_date"/>
+                            <field name="education_level"/> <field name="learning_goal_ids" widget="many2many_tags"/> <field name="state"/>
+                            <field name="follow_up_date"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

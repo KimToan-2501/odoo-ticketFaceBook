@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_hasaki_skin" model="ir.ui.view">
+        <field name="name">res.partner.form.hasaki.skin</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Smart button -->
+            <xpath expr="//sheet/div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_open_skin_profiles"
+                        type="object"
+                        class="oe_stat_button">
+                    <field name="skin_profile_count"
+                           widget="statinfo"
+                           string="Hồ sơ da"
+                           modifiers="{'invisible': [['skin_profile_count', '=', 0]]}"
+                    />
+                </button>
+            </xpath>
+
+            <!-- TAB Hồ sơ da -->
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Hồ sơ da">
+                    <field name="skin_profile_ids"
+                           context="{'default_partner_id': id}">
+                        <list editable="bottom">
+                            <field name="consult_date"/>
+                            <field name="skin_type"/>
+                            <field name="skin_issues"/>
+                            <field name="consultant_id"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

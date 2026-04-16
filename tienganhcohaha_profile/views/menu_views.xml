@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_co_ha_ha_root"
+              name="Trung tâm Cô Hà Hà"
+              sequence="10"/>
+
+    <menuitem id="menu_student_category"
+              name="Danh mục tư vấn"
+              parent="menu_co_ha_ha_root"
+              sequence="1"/>
+    
+    <record id="action_course_template" model="ir.actions.act_window">
+    <field name="name">Gói khóa học mẫu</field>
+    <field name="res_model">co_ha_ha.course.template</field>
+    <field name="view_mode">list,form</field>
+</record>
+
+<menuitem id="menu_course_template"
+          name="Gói khóa học mẫu"
+          parent="menu_student_category"
+          action="action_course_template"
+          sequence="30"/>
+
+    <record id="action_student_profile" model="ir.actions.act_window">
+        <field name="name">Hồ sơ Học viên Tư vấn</field>
+        <field name="res_model">co_ha_ha.student.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_student_profile"
+              name="Hồ sơ Học viên"
+              parent="menu_student_category"
+              action="action_student_profile"
+              sequence="2"/>
+
+    <record id="action_learning_goal" model="ir.actions.act_window">
+        <field name="name">Mục tiêu học tập</field>
+        <field name="res_model">co_ha_ha.learning.goal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_learning_goal"
+              name="Mục tiêu học tập"
+              parent="menu_student_category"
+              action="action_learning_goal"
+              sequence="5"/>
+
+    <record id="action_avoidance_factor" model="ir.actions.act_window">
+        <field name="name">Lưu ý / Yếu tố tránh</field>
+        <field name="res_model">co_ha_ha.avoidance.factor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_avoidance_factor"
+              name="Lưu ý / Yếu tố tránh"
+              parent="menu_student_category"
+              action="action_avoidance_factor"
+              sequence="6"/>
+
+    <record id="action_current_routine" model="ir.actions.act_window">
+        <field name="name">Thói quen / Khó khăn</field>
+        <field name="res_model">co_ha_ha.current.routine</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_current_routine"
+              name="Thói quen / Khó khăn"
+              parent="menu_student_category"
+              action="action_current_routine"
+              sequence="7"/>
+        
+</odoo>

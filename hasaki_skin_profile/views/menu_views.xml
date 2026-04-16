@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- MENU GỐC -->
+    <menuitem id="menu_hasaki_skin_root"
+              name="Hasaki Spa"
+              sequence="10"/>
+
+    <!-- DANH MỤC HỒ SƠ -->
+    <menuitem id="menu_hasaki_skin_category"
+              name="Danh mục hồ sơ"
+              parent="menu_hasaki_skin_root"
+              sequence="1"/>
+    
+    <!-- ACTION: Lộ trình gợi ý -->
+<record id="action_hasaki_treatment_template" model="ir.actions.act_window">
+    <field name="name">Lộ trình gợi ý</field>
+    <field name="res_model">hasaki.skin.treatment.template</field>
+    <field name="view_mode">list,form</field>
+</record>
+
+<!-- MENU Lộ trình gợi ý -->
+<menuitem id="menu_hasaki_treatment_template"
+          name="Lộ trình gợi ý"
+          parent="menu_hasaki_skin_category"
+          action="action_hasaki_treatment_template"
+          sequence="30"/>
+
+    <!-- ACTION HỒ SƠ DA -->
+    <record id="action_hasaki_skin_profile" model="ir.actions.act_window">
+        <field name="name">Hồ sơ da khách hàng</field>
+        <field name="res_model">hasaki.skin.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hasaki_skin_profile"
+              name="Khách hàng"
+              parent="menu_hasaki_skin_category"
+              action="action_hasaki_skin_profile"
+              sequence="2"/>
+
+    <!-- ACTION: VẤN ĐỀ DA -->
+    <record id="action_hasaki_skin_issue" model="ir.actions.act_window">
+        <field name="name">Vấn đề da</field>
+        <field name="res_model">hasaki.skin.issue</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hasaki_skin_issue"
+              name="Vấn đề da"
+              parent="menu_hasaki_skin_category"
+              action="action_hasaki_skin_issue"
+              sequence="5"/>
+
+    <!-- ACTION: DỊ ỨNG -->
+    <record id="action_hasaki_allergy" model="ir.actions.act_window">
+        <field name="name">Dị ứng / Thành phần tránh</field>
+        <field name="res_model">hasaki.skin.allergy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hasaki_allergy"
+              name="Dị ứng / Thành phần tránh"
+              parent="menu_hasaki_skin_category"
+              action="action_hasaki_allergy"
+              sequence="6"/>
+
+    <!-- ACTION: ROUTINE -->
+    <record id="action_hasaki_routine_item" model="ir.actions.act_window">
+        <field name="name">Routine hiện tại</field>
+        <field name="res_model">hasaki.skin.routine.item</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hasaki_routine_item"
+              name="Routine hiện tại"
+              parent="menu_hasaki_skin_category"
+              action="action_hasaki_routine_item"
+              sequence="7"/>
+    <!-- MENU LỘ TRÌNH GỢI Ý -->
+
+        
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_co_ha_ha_student_profile,access_co_ha_ha_student_profile,model_co_ha_ha_student_profile,base.group_user,1,1,1,1
+access_co_ha_ha_learning_goal,access_co_ha_ha_learning_goal,model_co_ha_ha_learning_goal,base.group_user,1,1,1,1
+access_co_ha_ha_avoidance_factor,access_co_ha_ha_avoidance_factor,model_co_ha_ha_avoidance_factor,base.group_user,1,1,1,1
+access_co_ha_ha_current_routine,access_co_ha_ha_current_routine,model_co_ha_ha_current_routine,base.group_user,1,1,1,1
+access_co_ha_ha_course_template,access_co_ha_ha_course_template,model_co_ha_ha_course_template,base.group_user,1,1,1,1

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hasaki_skin_profile,access_hasaki_skin_profile,model_hasaki_skin_profile,base.group_user,1,1,1,1
+access_hasaki_skin_issue,access_hasaki_skin_issue,model_hasaki_skin_issue,base.group_user,1,1,1,1
+access_hasaki_skin_allergy,access_hasaki_skin_allergy,model_hasaki_skin_allergy,base.group_user,1,1,1,1
+access_hasaki_skin_routine_item,access_hasaki_skin_routine_item,model_hasaki_skin_routine_item,base.group_user,1,1,1,1
+access_hasaki_skin_treatment_template,access_hasaki_skin_treatment_template,model_hasaki_skin_treatment_template,base.group_user,1,1,1,1

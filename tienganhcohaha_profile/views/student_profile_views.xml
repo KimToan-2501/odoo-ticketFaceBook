@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_student_profile_tree" model="ir.ui.view">
+        <field name="name">co_ha_ha.student.profile.tree</field>
+        <field name="model">co_ha_ha.student.profile</field>
+        <field name="arch" type="xml">
+            <list string="Hồ sơ Học viên Tư vấn">
+                <field name="consult_date"/>
+                <field name="partner_id"/>
+                <field name="education_level"/> <field name="learning_goal_ids" widget="many2many_tags"/> <field name="consultant_id"/>
+                <field name="follow_up_date"/>
+                <field name="state"/>
+                <field name="sale_order_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_student_profile_form" model="ir.ui.view">
+        <field name="name">co_ha_ha.student.profile.form</field>
+        <field name="model">co_ha_ha.student.profile</field>
+        <field name="arch" type="xml">
+            <form string="Hồ sơ Học viên Tư vấn">
+                <header>
+                    <button name="action_set_in_progress"
+                            string="Đang theo dõi"
+                            type="object"
+                            class="btn-secondary"/>
+                    <button name="action_set_done"
+                            string="Đã đăng ký"
+                            type="object"
+                            class="btn-secondary"/>
+                    <button name="action_set_lost"
+                            string="Không đăng ký"
+                            type="object"
+                            class="btn-secondary"/>
+
+                    <button name="action_create_sale_order"
+                            string="Tạo đơn đăng ký theo tư vấn"
+                            type="object"
+                            class="btn-primary"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="new,in_progress,done,lost"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="consult_date"/>
+                            <field name="follow_up_date"/>
+                        </group>
+                        <group>
+                            <field name="consultant_id"/>
+                            <field name="sale_order_id" readonly="1" string="Đơn đăng ký"/> </group>
+                    </group>
+
+                    <notebook>
+
+                        <page string="Thông tin Học viên &amp; Nhu cầu">
+                            <group>
+                                <field name="education_level"/> </group>
+
+                            <group string="Mục tiêu học tập">
+                                <field name="learning_goal_ids"
+                                       widget="many2many_tags"
+                                       options="{'no_create_edit': False}"/> </group>
+
+                            <group string="Lưu ý / Yếu tố tránh">
+                                <field name="avoidance_factor_ids"
+                                       widget="many2many_tags"
+                                       options="{'no_create_edit': False}"/> </group>
+
+                            <group string="Thói quen / Khó khăn hiện tại">
+                                <field name="current_routine_ids"
+                                       widget="many2many_tags"
+                                       options="{'no_create_edit': False}"/> <field name="current_routine_note"/>
+                            </group>
+                        </page>
+
+                        <page string="Tư vấn khuyến nghị">
+                            <group string="Gói khóa học mẫu">
+                                <field name="course_template_id"/> <button name="action_apply_course_template"
+                                        string="Áp dụng gói khóa học mẫu"
+                                        type="object"
+                                        class="btn-primary"/> </group>
+
+                            <group string="Khóa học đề xuất">
+                                <field name="recommended_products_ids" widget="many2many_tags"/> </group>
+
+                            <group string="Lộ trình học tập đề xuất (chi tiết)">
+                                <field name="recommended_treatments"/> </group>
+                        </page>
+
+                        <page string="Ghi chú chung">
+                            <field name="note"/>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_student_profile_search" model="ir.ui.view">
+        <field name="name">co_ha_ha.student.profile.search</field>
+        <field name="model">co_ha_ha.student.profile</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="education_level"/> <field name="consultant_id"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_student_profile" model="ir.actions.act_window">
+        <field name="name">Hồ sơ Học viên Tư vấn</field>
+        <field name="res_model">co_ha_ha.student.profile</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_student_profile_search"/>
+    </record>
+
+</odoo>
